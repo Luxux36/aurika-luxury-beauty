@@ -8,3 +8,80 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface AdminLoginBody {
+  password: string;
+}
+
+export interface AdminLoginResponse {
+  token: string;
+}
+
+export interface Service {
+  id: number;
+  title: string;
+  /** @nullable */
+  description?: string | null;
+  price: string;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateServiceBody {
+  title: string;
+  /** @nullable */
+  description?: string | null;
+  price: string;
+  sortOrder: number;
+}
+
+export interface UpdateServiceBody {
+  title?: string;
+  /** @nullable */
+  description?: string | null;
+  price?: string;
+  sortOrder?: number;
+}
+
+export interface Testimonial {
+  id: number;
+  name: string;
+  text: string;
+  rating: number;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateTestimonialBody {
+  name: string;
+  text: string;
+  rating: number;
+  sortOrder: number;
+}
+
+export interface UpdateTestimonialBody {
+  name?: string;
+  text?: string;
+  rating?: number;
+  sortOrder?: number;
+}
+
+export interface ContactInfo {
+  id: number;
+  address: string;
+  phone: string;
+  hoursWeekday: string;
+  hoursSaturday: string;
+  facebookUrl: string;
+  updatedAt: string;
+}
+
+export interface UpdateContactBody {
+  address?: string;
+  phone?: string;
+  hoursWeekday?: string;
+  hoursSaturday?: string;
+  facebookUrl?: string;
+}

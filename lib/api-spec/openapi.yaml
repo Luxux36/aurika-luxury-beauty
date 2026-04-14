@@ -10,6 +10,14 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Admin authentication
+  - name: services
+    description: Salon services management
+  - name: testimonials
+    description: Client testimonials management
+  - name: contact
+    description: Contact information management
 paths:
   /healthz:
     get:
@@ -24,6 +32,212 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [auth]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginBody"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminLoginResponse"
+        "401":
+          description: Invalid password
+
+  /services:
+    get:
+      operationId: listServices
+      tags: [services]
+      summary: List all services
+      responses:
+        "200":
+          description: List of services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+    post:
+      operationId: createService
+      tags: [services]
+      summary: Create a service
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateServiceBody"
+      responses:
+        "201":
+          description: Service created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "400":
+          description: Invalid input
+
+  /services/{id}:
+    patch:
+      operationId: updateService
+      tags: [services]
+      summary: Update a service
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateServiceBody"
+      responses:
+        "200":
+          description: Service updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+        "404":
+          description: Service not found
+    delete:
+      operationId: deleteService
+      tags: [services]
+      summary: Delete a service
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Service deleted
+        "404":
+          description: Service not found
+
+  /testimonials:
+    get:
+      operationId: listTestimonials
+      tags: [testimonials]
+      summary: List all testimonials
+      responses:
+        "200":
+          description: List of testimonials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Testimonial"
+    post:
+      operationId: createTestimonial
+      tags: [testimonials]
+      summary: Create a testimonial
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTestimonialBody"
+      responses:
+        "201":
+          description: Testimonial created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Testimonial"
+        "400":
+          description: Invalid input
+
+  /testimonials/{id}:
+    patch:
+      operationId: updateTestimonial
+      tags: [testimonials]
+      summary: Update a testimonial
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTestimonialBody"
+      responses:
+        "200":
+          description: Testimonial updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Testimonial"
+        "404":
+          description: Testimonial not found
+    delete:
+      operationId: deleteTestimonial
+      tags: [testimonials]
+      summary: Delete a testimonial
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Testimonial deleted
+        "404":
+          description: Testimonial not found
+
+  /contact:
+    get:
+      operationId: getContact
+      tags: [contact]
+      summary: Get contact information
+      responses:
+        "200":
+          description: Contact information
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactInfo"
+    put:
+      operationId: updateContact
+      tags: [contact]
+      summary: Update contact information
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateContactBody"
+      responses:
+        "200":
+          description: Contact updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactInfo"
+        "400":
+          description: Invalid input
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +248,166 @@ components:
       required:
         - status
 
+    AdminLoginBody:
+      type: object
+      properties:
+        password:
+          type: string
+      required:
+        - password
+
+    AdminLoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+      required:
+        - token
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        price:
+          type: string
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - title
+        - price
+        - sortOrder
+        - createdAt
+        - updatedAt
+
+    CreateServiceBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        price:
+          type: string
+        sortOrder:
+          type: integer
+      required:
+        - title
+        - price
+        - sortOrder
+
+    UpdateServiceBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        price:
+          type: string
+        sortOrder:
+          type: integer
+
+    Testimonial:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        text:
+          type: string
+        rating:
+          type: integer
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - name
+        - text
+        - rating
+        - sortOrder
+        - createdAt
+        - updatedAt
+
+    CreateTestimonialBody:
+      type: object
+      properties:
+        name:
+          type: string
+        text:
+          type: string
+        rating:
+          type: integer
+        sortOrder:
+          type: integer
+      required:
+        - name
+        - text
+        - rating
+        - sortOrder
+
+    UpdateTestimonialBody:
+      type: object
+      properties:
+        name:
+          type: string
+        text:
+          type: string
+        rating:
+          type: integer
+        sortOrder:
+          type: integer
+
+    ContactInfo:
+      type: object
+      properties:
+        id:
+          type: integer
+        address:
+          type: string
+        phone:
+          type: string
+        hoursWeekday:
+          type: string
+        hoursSaturday:
+          type: string
+        facebookUrl:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - address
+        - phone
+        - hoursWeekday
+        - hoursSaturday
+        - facebookUrl
+        - updatedAt
+
+    UpdateContactBody:
+      type: object
+      properties:
+        address:
+          type: string
+        phone:
+          type: string
+        hoursWeekday:
+          type: string
+        hoursSaturday:
+          type: string
+        facebookUrl:
+          type: string

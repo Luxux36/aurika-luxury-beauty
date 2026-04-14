@@ -6,4 +6,14 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./adminLoginBody";
+export * from "./adminLoginResponse";
+export * from "./contactInfo";
+export * from "./createServiceBody";
+export * from "./createTestimonialBody";
 export * from "./healthStatus";
+export * from "./service";
+export * from "./testimonial";
+export * from "./updateContactBody";
+export * from "./updateServiceBody";
+export * from "./updateTestimonialBody";

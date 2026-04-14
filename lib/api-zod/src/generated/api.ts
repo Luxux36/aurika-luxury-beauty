@@ -14,3 +14,158 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Admin login
+ */
+export const AdminLoginBody = zod.object({
+  password: zod.string(),
+});
+
+export const AdminLoginResponse = zod.object({
+  token: zod.string(),
+});
+
+/**
+ * @summary List all services
+ */
+export const ListServicesResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string().nullish(),
+  price: zod.string(),
+  sortOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+export const ListServicesResponse = zod.array(ListServicesResponseItem);
+
+/**
+ * @summary Create a service
+ */
+export const CreateServiceBody = zod.object({
+  title: zod.string(),
+  description: zod.string().nullish(),
+  price: zod.string(),
+  sortOrder: zod.number(),
+});
+
+/**
+ * @summary Update a service
+ */
+export const UpdateServiceParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateServiceBody = zod.object({
+  title: zod.string().optional(),
+  description: zod.string().nullish(),
+  price: zod.string().optional(),
+  sortOrder: zod.number().optional(),
+});
+
+export const UpdateServiceResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string().nullish(),
+  price: zod.string(),
+  sortOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Delete a service
+ */
+export const DeleteServiceParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List all testimonials
+ */
+export const ListTestimonialsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  text: zod.string(),
+  rating: zod.number(),
+  sortOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+export const ListTestimonialsResponse = zod.array(ListTestimonialsResponseItem);
+
+/**
+ * @summary Create a testimonial
+ */
+export const CreateTestimonialBody = zod.object({
+  name: zod.string(),
+  text: zod.string(),
+  rating: zod.number(),
+  sortOrder: zod.number(),
+});
+
+/**
+ * @summary Update a testimonial
+ */
+export const UpdateTestimonialParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateTestimonialBody = zod.object({
+  name: zod.string().optional(),
+  text: zod.string().optional(),
+  rating: zod.number().optional(),
+  sortOrder: zod.number().optional(),
+});
+
+export const UpdateTestimonialResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  text: zod.string(),
+  rating: zod.number(),
+  sortOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Delete a testimonial
+ */
+export const DeleteTestimonialParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Get contact information
+ */
+export const GetContactResponse = zod.object({
+  id: zod.number(),
+  address: zod.string(),
+  phone: zod.string(),
+  hoursWeekday: zod.string(),
+  hoursSaturday: zod.string(),
+  facebookUrl: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Update contact information
+ */
+export const UpdateContactBody = zod.object({
+  address: zod.string().optional(),
+  phone: zod.string().optional(),
+  hoursWeekday: zod.string().optional(),
+  hoursSaturday: zod.string().optional(),
+  facebookUrl: zod.string().optional(),
+});
+
+export const UpdateContactResponse = zod.object({
+  id: zod.number(),
+  address: zod.string(),
+  phone: zod.string(),
+  hoursWeekday: zod.string(),
+  hoursSaturday: zod.string(),
+  facebookUrl: zod.string(),
+  updatedAt: zod.string(),
+});
