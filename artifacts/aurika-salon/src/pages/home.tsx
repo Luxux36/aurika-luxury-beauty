@@ -187,6 +187,7 @@ export default function Home() {
                   src={gallery1} 
                   alt="Nagų priežiūros ir plaukų stilizavimo paslaugos Tauragėje" 
                   className="w-full aspect-[4/5] object-cover relative z-10 shadow-xl"
+                  loading="lazy"
                 />
               </div>
             </FadeIn>
@@ -200,7 +201,7 @@ export default function Home() {
               <p className="text-lg text-charcoal/80 leading-relaxed font-light mb-12">
                 Mūsų ilgametė patirtis ir meilė darbui leidžia kiekvienam klientui jaustis ypatingai. Kiekvienas vizitas pas mus – tai ne tik procedūra, bet ir atokvėpio akimirka elegantiškoje aplinkoje.
               </p>
-              <img src={logoUrl} alt="Grožio Studija Aurika logotipas, įkurta 2000 metais" className="h-16 opacity-80 mix-blend-multiply" />
+              <img src={logoUrl} alt="Grožio Studija Aurika logotipas, įkurta 2000 metais" className="h-16 opacity-80 mix-blend-multiply" loading="lazy" />
             </FadeIn>
           </div>
         </div>
@@ -255,6 +256,7 @@ export default function Home() {
                 src={gallery2} 
                 alt="Madingas plaukų dažymas Tauragėje" 
                 className="w-full aspect-[4/3] object-cover"
+                loading="lazy"
               />
             </FadeIn>
           </div>
