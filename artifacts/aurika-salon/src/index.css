@@ -84,8 +84,8 @@
   --popover-foreground: 0 0% 20%;
   --popover-border: 46 20% 90%;
 
-  --app-font-sans: 'Lato', sans-serif;
-  --app-font-serif: 'Cormorant Garamond', serif;
+  --app-font-sans: 'Open Sans', sans-serif;
+  --app-font-serif: 'Playfair Display', serif;
   
   --radius: 0;
 }
